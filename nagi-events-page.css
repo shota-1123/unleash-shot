@@ -1,0 +1,50 @@
+/* Only the public events listing and its dialog. */
+#nagi-events-application{max-width:1120px;width:calc(100% - 40px);margin:48px auto 64px;padding:clamp(20px,4vw,48px);box-sizing:border-box;border:0;background:#faf8f3;border-radius:18px;color:#423d34;text-align:left}
+#nagi-events-application>h2{font-size:clamp(23px,3.2vw,34px);line-height:1.5;letter-spacing:.035em;margin:0 0 14px}
+#nagi-events-application>p{font-size:15px;line-height:1.9;margin:0 0 24px;color:#655d50}
+#nagiPublishedEvents.nagi-event-track{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;overflow:visible;padding:0;scroll-snap-type:none;align-items:stretch}
+#nagiPublishedEvents .nagi-event-card{display:flex;flex-direction:column;min-width:0;width:100%;max-width:450px;border:1px solid #e1d8c9;border-radius:14px;box-shadow:0 6px 24px #50452b0b;background:#fff;overflow:hidden}
+#nagiPublishedEvents .nagi-cover,#nagiEventModal .nagi-cover{width:100%;height:auto;aspect-ratio:16/9;background:linear-gradient(120deg,#eee7d9,#dce3d5);overflow:hidden}
+#nagiPublishedEvents .nagi-no-image,#nagiEventModal .nagi-no-image{aspect-ratio:auto;min-height:76px}
+#nagiPublishedEvents .nagi-no-image:after,#nagiEventModal .nagi-no-image:after{font-size:11px;color:#776a52;letter-spacing:.19em}
+#nagiPublishedEvents .nagi-event-card-content{padding:22px;display:flex;flex-direction:column;flex:1;gap:9px}
+#nagiPublishedEvents .nagi-event-date{font:500 13px/1.6 system-ui,sans-serif;color:#766141;letter-spacing:.02em}
+#nagiPublishedEvents .nagi-event-card-content h3{font-size:23px;line-height:1.45;margin:0;overflow-wrap:anywhere;color:#383e35}
+#nagiPublishedEvents .nagi-event-card-content p{font-size:14px;line-height:1.7;margin:0;color:#5f5b51;overflow-wrap:anywhere}
+#nagiPublishedEvents .nagi-price{font-size:17px;font-weight:600;color:#4b6653}
+#nagiPublishedEvents .nagi-event-card button,#nagiEventModal .nagi-detail-apply,#nagiEventModal button[type=submit]{display:block;width:100%;margin:14px 0 0;padding:14px 18px;min-height:48px;box-sizing:border-box;border:1px solid #405b49;border-radius:8px;background:#405b49;color:#fff;font:600 15px/1.5 system-ui,sans-serif;letter-spacing:.035em;cursor:pointer;text-align:center;white-space:normal}
+#nagiPublishedEvents .nagi-event-card button{margin-top:auto}
+#nagiPublishedEvents .nagi-event-card button:hover,#nagiEventModal .nagi-detail-apply:hover,#nagiEventModal button[type=submit]:hover{background:#324b3b}
+#nagiEventModal{position:fixed;inset:0;margin:auto;width:min(720px,calc(100% - 28px));max-width:none;max-height:88vh;max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:auto;overscroll-behavior:contain;background:#fffcf8;color:#3d3e35;box-sizing:border-box;text-align:left;box-shadow:0 20px 80px #1c201c44}
+#nagiEventModal::backdrop{background:#262b25a6}
+#nagiEventModal [hidden]{display:none!important}
+#nagiEventModal .nagi-modal-close{position:sticky;top:12px;float:none;display:grid;place-items:center;margin:12px 12px -56px auto;width:44px;height:44px;padding:0;border:1px solid #ded5c5;background:#fff;color:#3d483b;font:26px/1 system-ui,sans-serif;border-radius:50%;z-index:3;box-shadow:0 2px 10px #0001}
+#nagiEventModal .nagi-detail-inner{padding:clamp(20px,5vw,36px);overflow-wrap:anywhere}
+#nagiEventModal .nagi-detail-inner h2{font-size:clamp(24px,4vw,32px);margin:0 0 22px;line-height:1.5;color:#344435}
+#nagiEventModal .nagi-detail-inner h3{font-size:17px;margin:24px 0 8px}
+#nagiEventModal .nagi-detail-inner p{font-size:15px;line-height:1.8;margin:8px 0}
+#nagiEventModal .nagi-detail-meta{display:grid;gap:1px;border-top:1px solid #e4dccf;border-bottom:1px solid #e4dccf;padding:10px 0 16px;margin:0 0 20px}
+#nagiEventModal .nagi-detail-meta p{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;margin:5px 0;align-items:baseline}
+#nagiEventModal .nagi-detail-meta strong{font:600 12px/1.6 system-ui,sans-serif;color:#786b55}
+#nagiEventModal a{color:#46654e;text-decoration:underline;text-underline-offset:3px}
+#nagiEventModal #nagiEventForm{padding:clamp(20px,5vw,36px);margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:transparent;font-family:system-ui,sans-serif;font-size:14px}
+#nagiEventModal .wide{grid-column:1/-1}
+#nagiEventModal .nagi-form-heading{padding-right:38px}
+#nagiEventModal .nagi-form-heading>span{font-size:11px;letter-spacing:.2em;color:#927b54}
+#nagiEventModal .nagi-form-heading h2{font-size:24px;line-height:1.5;margin:5px 0 12px;color:#344435}
+#nagiEventModal .nagi-selected-event{padding:12px 14px;margin:0;background:#f0eee6;border-left:3px solid #a18c63;border-radius:4px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+#nagiEventModal .nagi-back{background:none;border:0;color:#46654e;padding:12px 0 0;font:500 14px/1.4 system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#nagiEventModal #nagiEventForm label{display:block;min-width:0;margin:0;font-size:14px;font-weight:500;line-height:1.6;color:#45463d}
+#nagiEventModal #nagiEventForm input:not([type=checkbox]):not([type=hidden]),#nagiEventModal #nagiEventForm textarea{width:100%;box-sizing:border-box;display:block;border:1px solid #d6ccba;border-radius:8px;background:white;padding:12px;margin-top:6px;font:400 16px/1.5 system-ui,sans-serif;color:#343d33;min-height:48px}
+#nagiEventModal #nagiEventForm textarea{resize:vertical;min-height:100px}
+#nagiEventModal #nagiEventForm .nagi-check{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;padding:14px;background:#f3f0e9;border-radius:8px;font-size:13px;font-weight:400;line-height:1.75}
+#nagiEventModal .nagi-check input{width:19px;height:19px;margin:3px 0 0;accent-color:#405b49}
+#nagiEventModal .nagi-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+#nagiEventModal .nagi-status{min-height:0;margin:0;font-size:14px;line-height:1.7;color:#405b49}
+#nagiEventModal .nagi-status:not(:empty){padding:12px;background:#e7eee5;border-radius:6px}
+#nagiEventModal button:disabled{opacity:.6;cursor:default}
+#nagiEventModal :focus-visible,#nagi-events-application :focus-visible{outline:3px solid #b79d68;outline-offset:3px}
+@media(max-width:600px){#nagi-events-application{width:calc(100% - 24px);padding:20px 16px;margin:28px auto 48px}#nagiPublishedEvents.nagi-event-track{grid-template-columns:1fr}#nagiPublishedEvents .nagi-event-card{max-width:none}#nagiEventModal #nagiEventForm{grid-template-columns:minmax(0,1fr)}#nagiEventModal .nagi-detail-meta p{grid-template-columns:58px minmax(0,1fr)}#nagiEventModal .nagi-detail-inner{padding:24px 20px}}
+/* The booking entry must remain visible independently of editorial scroll effects. */
+#nagi-events-application>h2,#nagi-events-application>p{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
+#nagiPublishedEvents .nagi-event-card-content h3,#nagiPublishedEvents .nagi-event-card-content p{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
