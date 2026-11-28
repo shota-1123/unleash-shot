@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#254d40"><title>NAGI MEMBERS | わたしのNAGI</title>
+<style>
+:root{color-scheme:light;--sage:#244d3c;--text:#2c4439;--gold:#b99c65;--paper:#fffdf8;--cream:#f6f2e9;--muted:#738178}*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:system-ui,'Noto Sans JP','Yu Gothic',sans-serif;background:radial-gradient(ellipse at 90% -10%,#ddebe0,transparent 40%),linear-gradient(165deg,#faf8f2,#e9efe7);min-height:100vh}header{background:#ffffffbb;border-bottom:1px solid #d9d2bf;backdrop-filter:blur(16px)}.bar{max-width:940px;margin:auto;padding:18px 18px;display:flex;justify-content:space-between;align-items:center}.wordmark{font:500 27px Georgia,serif;letter-spacing:.18em;color:var(--sage)}.wordmark span{display:block;font:500 9px system-ui,sans-serif;letter-spacing:.25em;color:#9a8d71}.bar a,.bar button{border:0;background:none;font-size:12px;color:#526c5e;text-decoration:none}main{max-width:940px;padding:28px 18px 100px;margin:auto}.eyebrow{font-size:10px;letter-spacing:.2em;color:#9b8662;font-weight:750;text-transform:uppercase}.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.hero h1{font-weight:500;font-size:clamp(25px,5vw,37px);letter-spacing:.025em;margin:7px 0}.hero p{font-size:13px;color:var(--muted);margin:0}.leaf{width:70px;height:70px;border-radius:50%;background:linear-gradient(140deg,#cedad0,#8aa994);display:grid;place-items:center;color:#fff;font-size:35px;box-shadow:0 15px 30px #3f705c28;flex:none}.note{border-radius:11px;border:1px solid #e1cfa2;background:#fffbef;padding:12px 14px;font-size:12px;line-height:1.6;margin:12px 0}.note.bad{background:#fff2ee;border-color:#e8b9a7;color:#934e39}.hidden{display:none!important}.panel{background:#fffdfaeb;border:1px solid #ebe3d4;border-radius:22px;padding:23px;box-shadow:0 10px 32px #173d2c0c;margin-bottom:16px}.panel h2{font-weight:650;font-size:18px;margin:0 0 14px}.panel p{font-size:13px;line-height:1.8;color:var(--muted)}.primary{background:var(--sage);color:#fff;border:none;border-radius:12px;padding:13px 18px;font-size:14px;font-weight:700;cursor:pointer}.secondary{background:#f3f1e9;color:var(--sage);border:1px solid #d4d7ca;border-radius:12px;padding:12px 15px;font-size:13px;cursor:pointer}.primary:disabled,.secondary:disabled{opacity:.55;cursor:not-allowed}.entry{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #eee9df;padding:14px 0}.entry strong{font-size:14px;display:block}.entry small{font-size:12px;color:var(--muted);display:block;margin-top:5px}.chip{font-size:11px;padding:6px 9px;border-radius:40px;white-space:nowrap;background:#e8efe7;color:#3f7053}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.member-main-action{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;margin:0 0 16px;border:1px solid #d7cfb5;border-radius:17px;background:#fff9eb}.member-main-action b{display:block;font-size:14px}.member-main-action small{display:block;font-size:12px;color:#687867;margin-top:5px}.member-main-action button{flex:none}@media(max-width:420px){.member-main-action{align-items:stretch;flex-direction:column}.member-main-action button{width:100%}}.tile{min-width:0;border:1px solid #e5ddcd;border-radius:18px;padding:18px;background:#fffcf6;display:grid;gap:6px}.tile b{font-size:14px}.tile small{font-size:12px;line-height:1.5;color:#798378}.symbol{width:32px;height:32px;border-radius:12px;background:#eaf0e9;display:grid;place-items:center;color:#537865;font-size:19px}.strip{display:flex;align-items:center;justify-content:space-between;gap:12px}.strip h2{margin:0}.strip button{white-space:nowrap}.inputrow{display:grid;gap:7px;margin-bottom:16px}.inputrow label{font-size:12px;font-weight:700}.inputrow input{width:100%;border:1px solid #d6d9cd;border-radius:11px;padding:13px 14px;background:#fff;font-size:16px;outline-color:#9cac90}.muted{color:var(--muted);font-size:12px;line-height:1.6}.empty{background:var(--cream);padding:15px;border-radius:12px;color:#677568;font-size:13px;line-height:1.8}.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 17px;padding-bottom:4px}.tabs button{white-space:nowrap;background:#fff8ed;border:1px solid #e1d5be;color:#56705e;border-radius:999px;padding:9px 13px;cursor:pointer}.tabs button.active{background:var(--sage);color:white;border-color:var(--sage)}.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.book-grid .inputrow{margin:0}.book-grid select,.book-grid input{width:100%;border:1px solid #d6d9cd;border-radius:11px;background:#fff;padding:13px 12px;font:inherit;min-width:0}.slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px}.slot-option{border:1px solid #d7dfd3;background:#f7faf5;color:#28503d;font-weight:650;border-radius:10px;min-height:42px}.slot-option.active{background:#244d3c;color:white;border-color:#244d3c}.booking-summary{padding:13px;background:#eef4eb;border-radius:13px;font-weight:650;font-size:13px;line-height:1.6;margin-bottom:12px}.booking-summary:empty{display:none}@media(max-width:480px){.book-grid{grid-template-columns:1fr}.slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.privacy{font-size:11px;color:#89988a;padding:12px 2px}footer{font-size:11px;color:#96a398;text-align:center;margin:28px 0}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}@media(max-width:480px){main{padding:20px 13px 90px}.panel{padding:17px;border-radius:18px}.cards{gap:9px}.tile{padding:14px}.leaf{width:50px;height:50px;font-size:24px}}
+
+/* 会員ログインはパスワード優先。新規登録/救済はメール本人確認を併用。 */
+.nagi-entry-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0;padding:0}
+.nagi-entry-steps span{min-width:0;border-radius:12px;border:1px solid #e4dece;background:#f7f8f1;color:#385c48;text-align:center;padding:10px 5px;font-size:11px;line-height:1.35;font-weight:650}
+.nagi-entry-steps b{display:grid;place-items:center;margin:0 auto 7px;border-radius:100%;height:24px;width:24px;background:#dbe9de;color:#24513a}
+.nagi-entry-steps small{font-size:10px;font-weight:400;color:#77857a}
+.nagi-entry-submit{width:100%;margin-top:10px;min-height:48px}
+.nagi-entry-note{margin:16px 0 0;font-size:12px;line-height:1.7}
+@media(max-width:380px){.nagi-entry-steps span{font-size:10px;padding:8px 3px}}
+
+/* NAGI member booking: daily / seven-day availability */
+#bookAvailabilityDock{margin:13px 0;padding:12px;border:1px solid #d6e1d5;border-radius:13px;background:#f8faf5;min-width:0}
+#bookAvailabilityDock.hidden,#bookWeekBoard.hidden{display:none!important}
+.book-view-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.book-view-toggle button{font-size:13px;font-weight:750;min-height:40px;padding:7px 8px;border:1px solid #bfd0c1;border-radius:11px;background:#fff;color:#365d48}
+.book-view-toggle button[aria-pressed=true]{background:#2e654b;color:#fff;border-color:#2e654b}
+#bookWeekBoard{min-width:0}
+.nagi-week-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:11px}
+.nagi-week-toolbar strong{font-size:13px;white-space:nowrap}
+.nagi-week-toolbar button{min-height:36px;min-width:38px;border:1px solid #d4dfd1;background:#fff;border-radius:9px;font-size:20px;color:#2e654b}
+.nagi-week-toolbar button:disabled{opacity:.38}
+.nagi-member-week-scroll{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;border:1px solid #d9e4d7;border-radius:10px;background:#fffefa;-webkit-overflow-scrolling:touch}
+.nagi-member-week{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:270px;text-align:center;font-size:10px}
+.nagi-member-week th,.nagi-member-week td{border-right:1px solid #e9ede6;border-bottom:1px solid #e9ede6;padding:4px 1px;height:34px}
+.nagi-member-week th:first-child{width:39px}
+.nagi-member-week thead th{background:#edf4ed;color:#41604c}
+.nagi-member-week tbody th{color:#617466;font-weight:750}
+.nagi-member-week td button{background:#e8f2e8;color:#286445;font-weight:800;border-radius:8px;min-height:28px;min-width:24px;border:0;padding:3px}
+.nagi-member-week .week-closed{color:#b1bbb1}
+.nagi-member-week td button{touch-action:manipulation;min-height:31px;min-width:26px;transition:background .16s,color .16s}
+.nagi-member-week td button[aria-pressed="true"]{background:#245b43;color:white;box-shadow:0 0 0 2px #c6af79}
+.nagi-week-chosen{margin:12px 0 0;padding:12px 13px;background:#eef6ed;border:1px solid #c4d9c3;border-radius:12px;line-height:1.6;color:#28523d;font-size:12px}
+.nagi-week-chosen strong{display:block;font-size:14px;margin-bottom:3px}
+.nagi-week-chosen span{display:block}
+.nagi-week-chosen .nagi-next-guide{margin-top:6px;font-weight:750;color:#2b6047}
+.nagi-week-explain{color:#6c806e;font-size:11px;line-height:1.65;margin:7px 0 0}
+
+
+/* NAGI members: password sign in, existing account migration and email fallback. */
+.nagi-entry-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 16px;padding:5px;border-radius:15px;background:#eff2e9;border:1px solid #d9e3d5}
+.nagi-entry-choice button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:49px;padding:9px 8px;font-size:14px;line-height:1.4;font-weight:750;border-radius:11px;border:1px solid transparent;background:transparent;color:#416452;cursor:pointer}
+.nagi-entry-choice button[aria-pressed="true"]{background:linear-gradient(140deg,#fffefb,#f7efe0);color:#244d3c;border-color:#d7c69f;box-shadow:0 4px 12px rgba(43,69,51,.09)}
+.nagi-entry-choice button:focus-visible{outline:3px solid #b89c64;outline-offset:2px}
+.nagi-entry-desc{margin:0 0 16px;min-height:45px;font-size:13px;line-height:1.8;color:#536c5e}
+#nagiEntrySteps.hidden{display:none!important}
+.nagi-entry-note{margin:12px 0 0;font-size:12px;line-height:1.7;color:#6e7b70}
+@media(max-width:350px){.nagi-entry-choice button{font-size:12px;padding:8px 4px}}
+</style><style id="nagi-member-booking-three-ways">
+.booking-start-box{margin:14px 0 9px;padding:14px;border:1px solid #ded5bb;border-radius:14px;background:#fdfbf5}
+.booking-start-box>strong{font-size:14px;display:block;margin-bottom:10px}
+.booking-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.booking-start-grid button{padding:10px 3px;font:700 12px/1.45 system-ui,'Noto Sans JP',sans-serif;min-height:54px;background:#fff;border:1px solid #ccd8cc;color:#285343;border-radius:12px;cursor:pointer;overflow-wrap:anywhere}
+.booking-start-grid button[aria-pressed=true]{border:2px solid #367653;background:#e8f3e8}
+.booking-path{font-size:12px;line-height:1.7;color:#526b5c;background:#edf4eb;border-radius:12px;padding:10px 13px;margin:8px 0 14px}
+#bookFields{grid-template-columns:1fr;gap:12px;margin:12px 0}
+#bookFields .inputrow{padding:12px;border:1px solid #e3dfd0;border-radius:13px;background:#fffefa}
+#bookFields label{font-size:14px}
+#bookFields .inputrow select,#bookFields .inputrow input{font-size:16px}
+#bookSlotField{padding:12px;border:1px solid #e3dfd0;border-radius:13px;background:#fffefa}
+@media(max-width:350px){.booking-start-grid button{font-size:11px;padding:8px 2px}}
+
+/* NAGI 会員予約：4つ目の入口「カレンダーから」 */
+#bookDayField.book-calendar-mode #bookDay{display:none!important}
+#bookCalendar{min-width:0}
+#bookCalendar.hidden{display:none!important}
+#bookCalendar .month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 13px}
+#bookCalendar .month-head strong{font-size:17px;color:#285343}
+#bookCalendar .month-head button{min-width:40px;min-height:38px;border:1px solid #d6decf;border-radius:10px;background:#fffdfa;color:#285343;font-size:20px}
+#bookCalendar .month-head button:disabled{opacity:.32;cursor:not-allowed}
+#bookCalendar .month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
+#bookCalendar .week-day{text-align:center;font-size:11px;color:#7d8c81;padding:5px 0;font-weight:750}
+#bookCalendar .week-day:first-child{color:#a86865}
+#bookCalendar .week-day:nth-child(7){color:#527e9c}
+#bookCalendar .month-day{min-height:43px;padding:4px 1px;border:1px solid #dde4d8;border-radius:9px;background:#fffefa;color:#285343;font-size:13px}
+#bookCalendar .month-day[aria-pressed=true]{border:2px solid #367653;background:#e6f3e8;font-weight:850}
+#bookCalendar .month-day:disabled{background:#efeee8;opacity:.4;cursor:not-allowed}
+#bookCalendar .calendar-note{font-size:11px;line-height:1.7;color:#647a69;margin:10px 0 0}
+@media(max-width:350px){#bookCalendar .month-grid{gap:3px}#bookCalendar .month-day{min-height:40px}}
+/* 予約操作を一つに統一し、会員自身の予約キャンセルを明示する */
+#bookSubmit{width:100%;min-height:50px;font-size:16px}
+#appointmentsList .entry{align-items:flex-start;flex-wrap:wrap}
+.nagi-appointment-actions{display:flex;gap:7px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.nagi-cancel-button{background:#fff8f4;color:#834b3a;border:1px solid #d7afa2;border-radius:9px;padding:8px 12px;font-weight:700;font-size:12px;min-height:36px;cursor:pointer}
+.nagi-cancel-button:disabled{opacity:.5;cursor:wait}
+.nagi-cancel-note{font-size:12px;color:#6d786d;margin:11px 0 0;line-height:1.7}
+/* 会員のログイン方式：メール認証は新規登録・移行・予備として残す */
+.nagi-auth-alt{display:grid;gap:9px;margin-top:13px}
+.nagi-auth-alt .secondary{width:100%;min-height:43px}
+.nagi-auth-hint{color:#6f8174;font-size:12px;line-height:1.7;margin:9px 0}
+.nagi-password-box{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto}
+.nagi-password-box input{min-width:0}
+.nagi-show-pass{border:1px solid #d2dacb;background:#f6f6f0;border-radius:10px;font-size:12px;color:#416452;padding:0 13px;cursor:pointer}
+.nagi-security-area{border-top:1px solid #e9e2d4;margin-top:19px;padding-top:19px}
+.nagi-security-area h3{font-size:15px;color:#2d5541;margin:0 0 7px}
+.nagi-security-area form{margin-top:15px}
+#passwordRecovery{max-width:600px}
+</style>
+<script defer src="./config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head><body>
+<header><div class="bar"><div class="wordmark">NAGI<span>BEAUTY &amp; WELLNESS</span></div><div><button type="button" id="signout" class="hidden">ログアウト</button></div></div></header>
+<main><div class="hero"><div><div class="eyebrow">NAGI MEMBERS</div><h1>わたしのNAGI</h1><p id="welcome">予約も、体験も、ここに。</p></div><div class="leaf" aria-hidden="true">凪</div></div>
+<div role="status" aria-live="polite" id="status" class="note">会員情報を確認しています。</div>
+<section id="login" class="panel hidden" aria-labelledby="entryHeading">
+<div class="eyebrow">NAGI MEMBERS</div>
+<h2 id="entryHeading">会員ログイン</h2>
+<div class="nagi-entry-choice" role="group" aria-label="会員登録またはログイン">
+ <button type="button" id="entryLogin" data-entry-mode="login" aria-pressed="true">ログイン</button>
+ <button type="button" id="entryRegister" data-entry-mode="register" aria-pressed="false">新規会員登録</button>
+</div>
+<p class="nagi-entry-desc" id="entryDescription">メールアドレスとパスワードでログインできます。毎回メールを開く必要はありません。</p>
+<div class="nagi-entry-steps hidden" id="nagiEntrySteps" aria-label="新規会員登録の手順"><span><b>1</b>メールを入力</span><span><b>2</b>初回だけ本人確認</span><span><b>3</b>名前・パスワード設定</span></div>
+<form id="loginForm"><div class="inputrow"><label for="email">メールアドレス</label><input id="email" type="email" autocomplete="username" required placeholder="example@example.com"></div><div class="inputrow" id="loginPasswordRow"><label for="loginPassword">パスワード</label><div class="nagi-password-box"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="パスワードを入力"><button type="button" class="nagi-show-pass" data-toggle-password="loginPassword" aria-label="パスワードの表示を切り替え">表示</button></div></div><button class="primary nagi-entry-submit" type="submit" id="loginButton">パスワードでログイン</button></form>
+<div class="nagi-auth-alt" id="loginAlternate"><button type="button" class="secondary" id="mailLoginFallback">パスワード未設定の方・メールでログイン</button><button type="button" class="secondary" id="forgotPassword">パスワードを忘れた方</button></div>
+<p><a href="./explore.html?from=member&amp;tab=events">登録せずイベント・施術を見る</a></p><p class="nagi-entry-note" id="entryNote">ログイン状態はこの端末に保持されます（ログアウト・ブラウザデータ削除・有効期限などを除く）。</p>
+</section>
+<section id="passwordRecovery" class="panel hidden"><div class="eyebrow">PASSWORD RESET</div><h2>新しいパスワードを設定</h2><p>メール内の再設定リンクで本人確認ができました。新しいパスワードを登録してください。</p><form id="recoveryForm"><div class="inputrow"><label for="recoveryPassword">新しいパスワード（8文字以上）</label><input id="recoveryPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="inputrow"><label for="recoveryPasswordConfirm">パスワードをもう一度入力</label><input id="recoveryPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit" class="primary">パスワードを保存する</button></form></section>
+<section id="setup" class="panel hidden"><div class="eyebrow">初回登録</div><h2>お名前を登録</h2><p class="nagi-auth-account-note">メール認証済み：<strong id="verifiedSessionEmail"></strong>。このメールの会員登録はまだ完了していません。別のメールアドレスで登録する場合は、右上の「ログアウト」を選んでください。</p><p>以前の予約やカルテは、本人確認後にスタッフが紐づけます。</p><form id="setupForm"><div class="inputrow"><label for="displayName">表示するお名前</label><input id="displayName" maxlength="120" required autocomplete="name" placeholder="お名前"></div><div class="inputrow"><label for="setupPassword">ログイン用パスワード（8文字以上）</label><input id="setupPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="次回からメールなしでログイン"></div><div class="inputrow"><label for="setupPasswordConfirm">パスワードの確認</label><input id="setupPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required></div><button class="primary" type="submit" id="registerButton">会員登録とパスワードを保存</button></form></section>
+<div id="memberContent" class="hidden"><section class="panel"><div class="strip"><div><div class="eyebrow">FIND YOUR EXPERIENCE</div><h2>イベント・施術を探す</h2></div><a class="secondary" href="./explore.html?from=member&amp;tab=events">体験を探す →</a></div></section><nav class="tabs" aria-label="会員メニュー"><button class="active" data-view="home" type="button">ホーム</button><button data-view="appointments" type="button">予約</button><button data-view="events" type="button">イベント</button><button data-view="history" type="button">履歴</button><button data-view="benefits" type="button">特典</button><button data-view="account" type="button">会員情報</button></nav>
+<div data-panel="home"><div class="member-main-action"><div><b id="memberActionTitle">次にすること</b><small id="memberActionText">あなたの予定を確認しています。</small></div><button type="button" class="primary" id="memberActionButton" data-go="appointments">予約する</button></div><section class="panel"><div class="strip"><div><div class="eyebrow">NEXT EXPERIENCE</div><h2>次のご予定</h2></div><button class="secondary" type="button" data-go="appointments">すべて見る</button></div><div id="nextBooking" class="empty">予約情報を確認しています。</div></section><div class="cards"><div class="tile"><span class="symbol">✦</span><b>施術履歴</b><small>完了した施術だけを記録</small><b id="treatmentCount">0 件</b></div><div class="tile"><span class="symbol">◇</span><b>イベント参加</b><small>公開イベントを探す・参加する</small><button type="button" class="secondary" data-go="events">イベントを見る</button></div></div><section class="panel"><h2>あなたの履歴</h2><div id="recentTreatment" class="empty">記録はまだありません。</div></section><section class="panel"><div class="strip"><h2>開催予定のイベント</h2><a class="secondary" style="text-decoration:none" href="./explore.html?from=member&amp;tab=events">すべて探す</a></div><div id="memberEventPreview" class="empty">公開イベントを読み込み中です。</div></section></div>
+<div data-panel="appointments" class="hidden"><section class="panel"><div class="strip"><h2>かんたん予約</h2><span class="chip">4つの探し方</span></div><p>施術者・施術内容・日にち。好きなところから探して予約できます。名前やメールは登録情報を使います。</p><form id="bookForm"><div class="booking-start-box"><strong>何から探しますか？</strong><div class="booking-start-grid" id="bookStartModes"><button type="button" data-book-start="person" aria-pressed="false">♧ 施術者から</button><button type="button" data-book-start="menu" aria-pressed="false">✦ 施術内容から</button><button type="button" data-book-start="day" aria-pressed="false">▦ 日にちから</button><button type="button" data-book-start="calendar" aria-pressed="false">▦ カレンダーから</button></div></div><p id="bookOrderInfo" class="booking-path" aria-live="polite">上の4つから好きな探し方を選んでください。</p><div id="bookCatalogAlert" class="hidden" role="status" aria-live="polite" style="margin:14px 0;padding:14px 16px;border:1px solid #dfc99e;border-radius:13px;background:#fff9e9;color:#645435;line-height:1.7;font-size:14px;"></div><div class="book-grid" id="bookFields"><div id="bookPersonField" class="inputrow hidden"><label for="bookPractitioner">担当施術者</label><select id="bookPractitioner" required disabled><option value="">読み込み中…</option></select></div><div id="bookMenuField" class="inputrow hidden"><label for="bookMenu">施術内容</label><select id="bookMenu" required disabled><option value="">読み込み中…</option></select></div><div id="bookDayField" class="inputrow hidden"><label for="bookDay">日にち</label><input id="bookDay" type="date" required disabled><div id="bookCalendar" class="booking-month-calendar hidden" aria-label="月間カレンダー"></div></div></div><div id="bookAvailabilityDock" class="hidden"><div class="book-view-toggle"><button type="button" id="bookViewDay" aria-pressed="true">1日の空き</button><button type="button" id="bookViewWeek" aria-pressed="false">1週間の空き</button></div><div id="bookWeekBoard" class="hidden" aria-live="polite"></div></div><div id="bookSlotField" class="inputrow hidden"><label>空いている時間</label><div id="bookSlots" class="slot-grid"><div class="empty">先に探し方を選んでください。</div></div></div><div id="bookSummary" class="booking-summary" aria-live="polite"></div><button class="primary" id="bookSubmit" type="submit" disabled>予約を申し込む</button><p class="muted" id="bookHint" aria-live="polite">メニュー・施術者・日付がそろった時点で、実際の空き時間を確認します。ここで料金・クーポンは確定しません。</p></form></section><section class="panel"><h2>予約一覧</h2><div id="appointmentsList" class="empty">まだ予約の登録がありません。</div><p class="nagi-cancel-note">予約のキャンセルは各予約の「予約をキャンセル」から操作できます。日時変更は、一度キャンセルして改めて予約するか、運営へお問い合わせください。料金・返金の扱いは別途運営のご案内をご確認ください。</p><h3 style="font-size:14px;margin:22px 0 10px">キャンセルした予約</h3><div id="cancelledBookingsList" class="empty" aria-live="polite">キャンセル履歴を確認しています。</div></section></div>
+<div data-panel="events" class="hidden"><section class="panel"><div class="strip"><h2>イベントを探す</h2><a class="secondary" style="text-decoration:none" href="./explore.html?from=member&amp;tab=events">イベント一覧・参加申込へ</a></div><p>イベントの詳細、会場、参加プランを確認できます。施術者も同じ一覧から参加できます。</p><div id="memberEventList" class="empty">開催予定のイベントを読み込み中です。</div></section></div>
+<div data-panel="history" class="hidden"><section class="panel"><h2>これまでの施術</h2><div id="treatmentList" class="empty">施術履歴はまだありません。</div></section><section class="panel"><h2>参加したイベント</h2><div id="memberEventHistory" class="empty">参加したイベントを確認しています。</div><a href="./explore.html?from=member&amp;tab=history">参加履歴を管理する</a></section></div>
+<div data-panel="benefits" class="hidden"><section class="panel"><h2>クーポン・特典</h2><div class="empty">オーナー発行・施術者発行のクーポンは、適用条件と精算計算が検証できてから連携します。現在この画面から割引は適用されません。</div></section></div>
+<div data-panel="account" class="hidden"><section class="panel"><h2>会員情報</h2><form id="accountForm"><div class="inputrow"><label for="accountName">お名前</label><input id="accountName" maxlength="120" autocomplete="name" required></div><div class="inputrow"><label>メールアドレス</label><div id="accountEmail" class="empty">—</div></div><button class="primary" type="submit">名前を保存する</button></form><div class="nagi-security-area"><h3>ログイン方法の設定</h3><p>以前メールでログインしていた方は、ここでパスワードを設定すると次回からメールなしでログインできます。設定済みの方は変更もできます。</p><form id="accountPasswordForm"><div class="inputrow"><label for="accountPassword">新しいパスワード（8文字以上）</label><input id="accountPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="inputrow"><label for="accountPasswordConfirm">確認用パスワード</label><input id="accountPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></div><button class="primary" id="accountPasswordSubmit" type="submit">パスワードを設定・変更する</button></form><p class="nagi-auth-hint">安全のため、アカウント設定によっては再認証メールが必要になる場合があります。共有端末では必ずログアウトしてください。</p></div><p>既存の予約・問い合わせとの自動統合はしません。本人確認後にスタッフが連携します。</p></section></div>
+<div class="privacy">施術者の内部カルテ・担当者メモ・売上や報酬情報は、この会員画面に表示しません。</div></div>
+<footer>© NAGI · A quiet place to connect</footer></main>
+<script>
+(()=>{'use strict';
+ const $=id=>document.getElementById(id),msg=(s,bad=false)=>{const e=$('status');e.textContent=s;e.classList.toggle('bad',bad)};
+ let client=null,demo=false,member=null;
+ let authRevision=0;
+ const incoming=new URLSearchParams(location.search);const next=new URLSearchParams({from:'member'});
+ const wantedTab=incoming.get('tab');if(['events','services','history'].includes(wantedTab))next.set('tab',wantedTab);
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ for(const k of ['event','practitioner']){const v=incoming.get(k);if(v&&uuid.test(v))next.set(k,v)}
+ const resumeMenuKey=incoming.get('menu');if(resumeMenuKey&&resumeMenuKey.length<=200&&next.has('practitioner'))next.set('menu',resumeMenuKey);
+ const returnQuery=new URLSearchParams(next);returnQuery.delete('from');
+ const authReturnUrl=()=>location.origin+location.pathname+(returnQuery.size?'?'+returnQuery.toString():'');
+ function resumeSelection(){if(next.has('tab'))location.replace('./explore.html?'+next.toString())}
+
+ let passwordRecoveryActive=/(?:^|[&#?])type=recovery(?:[&]|$)/.test(location.hash+location.search);
+ const show=(id)=>{for(const panel of ['login','setup','memberContent','passwordRecovery'])$(panel).classList.toggle('hidden',panel!==id)};
+ // 管理サイトと会員サイトのログイン状態を共有しない。認証ユーザーID・会員IDは従来通り。
+ const resetMemberView=()=>{
+   member=null;
+   show('login');
+   $('welcome').textContent='予約も、体験も、ここに。';
+   $('signout').classList.add('hidden');
+   $('displayName').value='';
+   $('verifiedSessionEmail').textContent='';
+   $('accountName').value='';
+   $('accountEmail').textContent='—';
+   $('email').value='';['loginPassword','accountPassword','accountPasswordConfirm','setupPassword','setupPasswordConfirm','recoveryPassword','recoveryPasswordConfirm'].forEach(id=>$(id).value='');
+   $('treatmentCount').textContent='0 件';
+   ['nextBooking','appointmentsList','cancelledBookingsList','recentTreatment','treatmentList','memberEventPreview','memberEventList','memberEventHistory'].forEach(id=>$(id).replaceChildren());
+   // 直前の予約候補・日時を別の会員へ引き継がない。
+   bookingCatalog=[];
+   selectedStart='';bookingToken=null;weekPicked=null;weekLastRows=null;desiredWeekSlot=null;
+   weekSlotsCache.clear();
+   $('bookPractitioner').value='';$('bookMenu').value='';$('bookDay').value='';
+   $('bookSummary').textContent='';$('bookSlots').replaceChildren();
+   tab('home');
+ };
+
+ const dateText=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'日時未設定':d.toLocaleString('ja-JP',{month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})};
+ const sample={registered:true,profile:{name:'NAGI 会員（サンプル）',email:'sample@example.com'},upcoming:[{id:'sample-1',service:'UNLEASH SHOT',starts_at:'2026-12-05T14:00:00+09:00',status:'confirmed'}],treatments:[{id:'sample-2',service:'UNLEASH SHOT',starts_at:'2026-11-08T13:00:00+09:00',status:'completed'}]};
+ function renderEntries(target,rows,empty){
+ const box=$(target);box.replaceChildren();box.classList.remove('empty');
+ if(!rows?.length){box.classList.add('empty');box.textContent=empty;return}
+ for(const r of rows){
+  const el=document.createElement('div');el.className='entry';
+  const left=document.createElement('div');const name=document.createElement('strong');name.textContent=r.service||'施術';
+  const when=document.createElement('small');when.textContent=dateText(r.starts_at);left.append(name,when);
+  const pill=document.createElement('span');pill.className='chip';pill.textContent=({pending:'確認中',confirmed:'予約確定',completed:'施術完了',cancelled:'キャンセル済み'})[r.status]||'予約';
+  if(target==='appointmentsList'&&!demo&&r.id&&['pending','confirmed'].includes(r.status)&&new Date(r.starts_at).getTime()>Date.now()){
+   const actions=document.createElement('div');actions.className='nagi-appointment-actions';
+   const cancel=document.createElement('button');cancel.type='button';cancel.className='nagi-cancel-button';cancel.dataset.bookingCancel=r.id;cancel.textContent='予約をキャンセル';
+   actions.append(cancel);left.append(actions);
+  }
+  el.append(left,pill);box.append(el);
+ }
+}
+ function render(data){member=data;show('memberContent');$('signout').classList.toggle('hidden',demo);$('welcome').textContent=`${data.profile?.name||'会員'} 様、こんにちは。`;$('treatmentCount').textContent=`${data.treatments?.length||0} 件`;const upcoming=data.upcoming||[];$('memberActionTitle').textContent=upcoming.length?'次の予約があります':'次の予約を入れましょう';$('memberActionText').textContent=upcoming.length?'日時・内容を確認できます。':'施術者・メニュー・日時を選ぶだけで申し込めます。';$('memberActionButton').textContent=upcoming.length?'予定を確認':'予約する';
+ renderEntries('nextBooking',data.upcoming?.slice(0,1),'次の予約はありません。');void loadBookingCatalog();renderEntries('appointmentsList',data.upcoming||[],'予約がまだありません。');void loadCancelledBookings();renderEntries('recentTreatment',data.treatments?.slice(0,2),'施術履歴はまだありません。');renderEntries('treatmentList',data.treatments||[],'施術履歴はまだありません。');$('accountName').value=data.profile?.name||'';$('accountEmail').textContent=data.profile?.email||'—';void loadMemberEvents();}
+ function tab(to){document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===to));document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==to));if(to==='events'&&member)void loadMemberEvents();if(to==='history'&&member)void loadMemberEventHistory()}
+ function eventItem(container,event){const item=document.createElement('div');item.className='entry';const a=document.createElement('div');const title=document.createElement('strong');title.textContent=event.title||'イベント';const when=document.createElement('small');when.textContent=dateText(event.starts_at)+' ／ '+(event.venue_name||'会場調整中');a.append(title,when);const link=document.createElement('a');link.className='secondary';link.style.textDecoration='none';link.textContent='詳しく見る';link.href='./explore.html?from=member&tab=events&event='+encodeURIComponent(event.id);item.append(a,link);container.append(item)}
+ async function loadMemberEvents(){if(!member)return;const revision=authRevision,identity=member;
+  if(demo){$('memberEventPreview').textContent='デモ中は公開イベントを取得しません。';$('memberEventList').textContent='デモ中は公開イベントを取得しません。';return}
+  if(!client)return;
+  try{const {data,error}=await client.rpc('nagi_explore_events_v1');if(revision!==authRevision||member!==identity)return;
+   const targets=[$('memberEventPreview'),$('memberEventList')];for(const target of targets){target.replaceChildren();target.classList.remove('empty')}
+   if(error){for(const target of targets){target.classList.add('empty');target.textContent='イベントの共有設定を確認してください。'};return}
+   const rows=Array.isArray(data)?data:[];if(!rows.length){for(const target of targets){target.classList.add('empty');target.textContent='現在、公開中のイベントはありません。'};return}
+   for(const ev of rows.slice(0,3))eventItem($('memberEventPreview'),ev);
+   for(const ev of rows.slice(0,12))eventItem($('memberEventList'),ev);
+  }catch(err){if(revision===authRevision&&member===identity){$('memberEventPreview').textContent='イベントを読み込めませんでした。';$('memberEventList').textContent='イベントを読み込めませんでした。'}}
+ }
+ async function loadMemberEventHistory(){if(!member||!client||demo)return;const revision=authRevision,identity=member;
+  const box=$('memberEventHistory');box.textContent='参加申込を確認しています…';
+  const {data,error}=await client.rpc('nagi_explore_my_events_v1');if(revision!==authRevision||identity!==member)return;box.replaceChildren();
+  if(error){box.textContent='参加履歴を取得できません。イベント用SQLを確認してください。';return}
+  const rows=Array.isArray(data)?data:[];if(!rows.length){box.textContent='イベント参加履歴はまだありません。';return}
+  for(const e of rows.slice(0,15)){const item=document.createElement('div');item.className='entry';const a=document.createElement('div'),name=document.createElement('strong'),when=document.createElement('small');name.textContent=e.title||'イベント';when.textContent=dateText(e.starts_at);a.append(name,when);const pill=document.createElement('span');pill.className='chip';pill.textContent=({pending:'確認中',confirmed:'参加確定',cancelled:'キャンセル済み'})[e.status]||'参加';item.append(a,pill);box.append(item)}
+ }
+
+ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.view)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.go)));
+ async function load(){
+  const revision=++authRevision;
+  if(passwordRecoveryActive){show('passwordRecovery');return}
+  const {data,error}=await client.auth.getUser();
+  if(revision!==authRevision)return;
+  if(error||!data?.user){resetMemberView();msg('ログインすると、ご自身の情報を確認できます。');return}
+  const result=await client.rpc('nagi_member_home_v1');
+  if(revision!==authRevision)return;
+  if(result.error){msg('会員基盤が未設定か、読み取りに失敗しました。管理者に確認してください。',true);resetMemberView();return}
+  if(!result.data?.registered){
+    show('setup');
+    $('displayName').value=''; // 管理者側の表示名を会員登録済みと誤認させない。
+    $('verifiedSessionEmail').textContent=data.user.email||'確認済みのアカウント';
+    msg('メール認証済みです。会員のプロフィール登録はまだ完了していません。');
+    $('signout').classList.remove('hidden');
+    $('welcome').textContent='予約も、体験も、ここに。';
+    return;
+  }
+  render(result.data);msg('ログイン中 · 本人に紐づく情報だけを表示しています。');resumeSelection();
+ }
+ async function run(){
+  demo=new URLSearchParams(location.search).get('demo')==='1';
+  if(demo){render(sample);msg('画面サンプルです。実際の会員データではありません。');return}
+  const cfg=window.NAGI_CONFIG||{};
+  if(!cfg.supabaseUrl?.startsWith('https://')||!cfg.supabasePublishableKey||!window.supabase){resetMemberView();msg('接続設定がありません。管理者によるconfig.jsと会員基盤の設定が必要です。',true);$('loginButton').disabled=true;return}
+  client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey,{auth:{
+    persistSession:true,detectSessionInUrl:true,autoRefreshToken:true,
+    storageKey:'nagi-member-auth-v1' // 管理サイトの既存認証セッションとは分離
+  }});
+  // 他タブでログアウトした場合も、氏名や予約データを残さない。
+  client.auth.onAuthStateChange((event)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      passwordRecoveryActive=true;
+      show('passwordRecovery');msg('メールで本人確認できました。新しいパスワードを設定してください。');
+    }
+    if(event==='SIGNED_OUT'){passwordRecoveryActive=false;++authRevision;resetMemberView();msg('ログアウトしました。')}
+  });
+  await load();
+ }
+ let memberEntryMode='login';
+ function setMemberEntryMode(mode){
+  memberEntryMode=mode==='register'?'register':'login';
+  const registering=memberEntryMode==='register';
+  $('entryLogin').setAttribute('aria-pressed',String(!registering));
+  $('entryRegister').setAttribute('aria-pressed',String(registering));
+  $('entryHeading').textContent=registering?'無料会員登録':'会員ログイン';
+  $('entryDescription').textContent=registering?'初回のみメールで本人確認します。その後、名前とパスワードを登録できます。':'メールとパスワードでログイン。普段はログイン状態も保持されます。';
+  $('nagiEntrySteps').classList.toggle('hidden',!registering);
+  $('loginPasswordRow').classList.toggle('hidden',registering);
+  $('loginAlternate').classList.toggle('hidden',registering);
+  $('loginPassword').required=!registering;
+  $('loginButton').textContent=registering?'無料会員登録の確認メールを送る':'パスワードでログイン';
+  $('entryNote').textContent=registering?'新規登録時はメール認証が1回必要です。既に登録済みの方は「ログイン」へ。':'以前メールだけでログインしていた方は「パスワード未設定の方」を押して、一度ログイン後に会員情報でパスワードを設定してください。';
+ }
+ document.querySelectorAll('[data-entry-mode]').forEach(b=>b.addEventListener('click',()=>setMemberEntryMode(b.dataset.entryMode)));
+ document.querySelectorAll('[data-toggle-password]').forEach(b=>b.addEventListener('click',()=>{
+   const field=$(b.dataset.togglePassword);if(!field)return;
+   const visible=field.type==='password';field.type=visible?'text':'password';b.textContent=visible?'隠す':'表示';
+ }));
+ setMemberEntryMode(incoming.get('entry')==='register'?'register':'login');
+ async function sendMemberMagicLink(email,registering){
+   return await client.auth.signInWithOtp({email,options:{emailRedirectTo:authReturnUrl(),shouldCreateUser:registering}});
+ }
+ $('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!client)return;
+  const btn=$('loginButton'),email=$('email').value.trim().toLowerCase();if(!email)return;
+  const registering=memberEntryMode==='register';
+  btn.disabled=true;$('entryLogin').disabled=true;$('entryRegister').disabled=true;
+  try{
+   if(registering){
+    const {error}=await sendMemberMagicLink(email,true);
+    if(error)throw error;
+    msg('確認メールを送信しました。初回の本人確認後、名前とパスワードを登録できます。');
+   }else{
+    const password=$('loginPassword').value;
+    if(!password){msg('パスワードを入力してください。',true);return}
+    const {error}=await client.auth.signInWithPassword({email,password});
+    if(error){msg('ログインできませんでした。メールアドレス・パスワードをご確認ください。以前メールで登録した方は下の「パスワード未設定の方」をお使いください。',true);return}
+    $('loginPassword').value='';await load();
+   }
+  }catch(err){msg(registering?'確認メールを送信できませんでした。メール送信設定をご確認ください。':'ログインに失敗しました。時間をおいて再度お試しください。',true)}
+  finally{btn.disabled=false;$('entryLogin').disabled=false;$('entryRegister').disabled=false}
+ });
+ $('mailLoginFallback').addEventListener('click',async()=>{
+  if(!client)return;
+  const email=$('email').value.trim().toLowerCase();
+  if(!$('email').reportValidity()||!email){msg('メールアドレスを入力してください。',true);return}
+  const btn=$('mailLoginFallback');btn.disabled=true;
+  try{
+   const {error}=await sendMemberMagicLink(email,false);
+   if(error)throw error;
+   msg('登録済みの方へログイン用メールを送信しました。ログインできたら「会員情報」でパスワードを設定してください。');
+  }catch(err){msg('確認メールを送信できませんでした。メールアドレスまたは送信設定をご確認ください。',true)}
+  finally{btn.disabled=false}
+ });
+ $('forgotPassword').addEventListener('click',async()=>{
+  if(!client)return;
+  const email=$('email').value.trim().toLowerCase();
+  if(!$('email').reportValidity()||!email){msg('メールアドレスを入力してください。',true);return}
+  const btn=$('forgotPassword');btn.disabled=true;
+  try{
+   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:authReturnUrl()});
+   if(error)throw error;
+   msg('パスワード再設定メールを送信しました。登録されている場合はメールをご確認ください。');
+  }catch(err){msg('パスワード再設定メールを送信できませんでした。設定をご確認ください。',true)}
+  finally{btn.disabled=false}
+ });
+ function passwordsMatch(first,second){
+   if(first.length<8){msg('パスワードは8文字以上にしてください。',true);return false}
+   if(first!==second){msg('2か所のパスワードが一致していません。',true);return false}
+   return true;
+ }
+ $('setupForm').addEventListener('submit',async e=>{
+   e.preventDefault();if(!client)return;
+   const password=$('setupPassword').value;
+   if(!passwordsMatch(password,$('setupPasswordConfirm').value))return;
+   const btn=$('registerButton');btn.disabled=true;
+   try{
+     const {error:passwordError}=await client.auth.updateUser({password});
+     if(passwordError)throw passwordError;
+     const {error}=await client.rpc('nagi_member_initialize_v1',{p_display_name:$('displayName').value.trim()});
+     if(error)throw error;
+     $('setupPassword').value='';$('setupPasswordConfirm').value='';
+     await load();msg('会員登録が完了しました。次回からメールとパスワードでログインできます。');
+   }catch(err){msg('登録を完了できませんでした：'+(err.message||'認証設定を確認してください'),true)}
+   finally{btn.disabled=false}
+ });
+ $('recoveryForm').addEventListener('submit',async e=>{
+   e.preventDefault();if(!client)return;
+   const password=$('recoveryPassword').value;
+   if(!passwordsMatch(password,$('recoveryPasswordConfirm').value))return;
+   const btn=$('recoveryForm').querySelector('[type=submit]');btn.disabled=true;
+   try{
+     const {error}=await client.auth.updateUser({password});if(error)throw error;
+     passwordRecoveryActive=false;$('recoveryPassword').value='';$('recoveryPasswordConfirm').value='';
+     await load();msg('パスワードを更新しました。今後はメールとパスワードでログインできます。');
+   }catch(err){msg('パスワードを更新できませんでした：'+(err.message||'再設定リンクを確認してください'),true)}
+   finally{btn.disabled=false}
+ });
+ $('accountPasswordForm').addEventListener('submit',async e=>{
+   e.preventDefault();if(!client||demo)return;
+   const password=$('accountPassword').value;
+   if(!passwordsMatch(password,$('accountPasswordConfirm').value))return;
+   const btn=$('accountPasswordSubmit');btn.disabled=true;
+   try{
+     const {error}=await client.auth.updateUser({password});if(error)throw error;
+     $('accountPassword').value='';$('accountPasswordConfirm').value='';
+     msg('パスワードを保存しました。次回からメールで認証せずにログインできます。');
+   }catch(err){msg('パスワードを保存できませんでした。最近のログインが必要な設定の場合は再認証してください：'+(err.message||''),true)}
+   finally{btn.disabled=false}
+ });
+ $('accountForm').addEventListener('submit',async e=>{e.preventDefault();if(demo){msg('サンプル画面では保存されません。');return}const {error}=await client.rpc('nagi_member_update_profile_v1',{p_display_name:$('accountName').value.trim()});if(error)msg('保存できませんでした：'+error.message,true);else{await load();tab('account');msg('お名前を更新しました。')}});
+ $('signout').addEventListener('click',async()=>{
+  if(!client)return;
+  const button=$('signout');button.disabled=true;
+  ++authRevision; // 進行中の会員情報取得がログアウト後に画面を描き直さないようにする。
+  try{
+    const {error}=await client.auth.signOut({scope:'local'});
+    if(error)throw error;
+    resetMemberView();
+    setMemberEntryMode('login');
+    msg('ログアウトしました。別の会員としてログインできます。');
+  }catch(error){
+    msg('ログアウトを確認できませんでした。再度お試しください。',true);
+    await load();
+  }finally{button.disabled=false}
+ });
+
+ // 会員用予約: 費用や権限をクライアントで確定せず、サーバーRPCが最終審査する。
+ let bookingCatalog=[],selectedStart='',bookingToken=null,slotsSeq=0,bookingBusy=false;
+ let bookingStart='';let calendarMonthIndex=null;
+ let availabilityView='day',weekShift=0,weekRequestSeq=0,desiredWeekSlot=null,weekBaseDay=null,weekPicked=null,weekLastRows=null;const weekSlotsCache=new Map();
+ const bookingOrders={person:['person','menu','day'],menu:['menu','person','day'],day:['day','menu','person'],calendar:['day','menu','person']};
+ const bookingNames={person:'施術者',menu:'施術内容',day:'日にち'};
+ const demoCatalog=[{id:'demo-practitioner',name:'担当施術者（サンプル）',menus:[{key:'demo-shot',name:'UNLEASH SHOT',duration:60,price:25000}]}];
+ const dayField=$('bookDay');
+ const isoJstDay=d=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);const g=k=>parts.find(x=>x.type===k)?.value;return `${g('year')}-${g('month')}-${g('day')}`};
+ const todayJst=()=>isoJstDay(new Date());
+ const withinHorizon=()=>{const today=todayJst();const maxDate=new Date(today+'T00:00:00+09:00');maxDate.setUTCDate(maxDate.getUTCDate()+60);dayField.min=today;dayField.max=isoJstDay(maxDate);if(dayField.value&&(dayField.value<today||dayField.value>dayField.max))dayField.value=''};
+ const monthNum=s=>Number(s.slice(0,4))*12+Number(s.slice(5,7))-1;
+
+ function datePlusJst(s,days){const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
+ function activeWeek(){const base=weekBaseDay||dayField.value||dayField.min||todayJst();const first=datePlusJst(base,weekShift*7);return Array.from({length:7},(_,n)=>datePlusJst(first,n))}
+ function weekCacheKey(p,m,d){return `${p.id}|${m.key}|${d}`}
+ function renderWeekBoard(rows=null,loading=false){
+  const board=$('bookWeekBoard');const days=activeWeek(),min=dayField.min||todayJst(),max=dayField.max;
+  board.replaceChildren();if(Array.isArray(rows))weekLastRows=rows;
+  const head=document.createElement('div');head.className='nagi-week-toolbar';
+  const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.dataset.weekNav='-1';prev.setAttribute('aria-label','前の週');prev.disabled=datePlusJst(days[0],-1)<min;
+  const label=document.createElement('strong');label.textContent=`${Number(days[0].slice(5,7))}/${Number(days[0].slice(8))}〜${Number(days[6].slice(5,7))}/${Number(days[6].slice(8))}`;
+  const next=document.createElement('button');next.type='button';next.textContent='›';next.dataset.weekNav='1';next.setAttribute('aria-label','次の週');next.disabled=datePlusJst(days[6],1)>max;
+  head.append(prev,label,next);board.append(head);
+  const {person,menu}=bookingPick();
+  if(!person||!menu){const p=document.createElement('p');p.className='nagi-week-explain';p.textContent='施術者と施術内容を選ぶと、この週の予約可能な時間を確認できます。';board.append(p);return}
+  if(loading){const p=document.createElement('p');p.className='nagi-week-explain';p.textContent='この週の予約可能な時間を確認しています…';board.append(p);return}
+  if(!rows){const p=document.createElement('p');p.className='nagi-week-explain';p.textContent='この週の空き時間を読み込めませんでした。';board.append(p);return}
+  const times=[...new Set(rows.flatMap(r=>r?.slots||[]))].sort();
+  const scroll=document.createElement('div');scroll.className='nagi-member-week-scroll';
+  const table=document.createElement('table');table.className='nagi-member-week';table.setAttribute('aria-label','1週間の空き時間');
+  const thead=document.createElement('thead'),tr=document.createElement('tr');const th=document.createElement('th');th.textContent='時間';tr.append(th);
+  for(const d of days){const th=document.createElement('th');const wd='日月火水木金土'[new Date(d+'T00:00:00Z').getUTCDay()];th.textContent=`${Number(d.slice(8))} ${wd}`;tr.append(th)}thead.append(tr);table.append(thead);
+  const tbody=document.createElement('tbody');
+  if(!times.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=8;td.textContent=rows.some(r=>r?.error)?'取得できない日があります。更新して確認してください。':'この週は予約できる時間がありません。';tr.append(td);tbody.append(tr)}
+  for(const time of times){const tr=document.createElement('tr');const h=document.createElement('th');h.scope='row';h.textContent=time;tr.append(h);rows.forEach((r,i)=>{const td=document.createElement('td');if(r?.outOfRange){td.textContent='—';td.title='予約受付対象外の日付です'}else if(r?.error){td.textContent='—';td.title='取得できませんでした'}else if(r?.slots?.includes(time)){const btn=document.createElement('button');btn.type='button';btn.dataset.weekDay=days[i];btn.dataset.weekTime=time;const chosen=!!(weekPicked?.day===days[i]&&weekPicked?.time===time);btn.textContent=chosen?'✓':'○';btn.setAttribute('aria-pressed',String(chosen));btn.setAttribute('aria-label',`${days[i]} ${time}を選択`);td.append(btn)}else{const no=document.createElement('span');no.className='week-closed';no.textContent='×';td.append(no)}tr.append(td)});tbody.append(tr)}
+  table.append(tbody);scroll.append(table);board.append(scroll);
+  const legend=document.createElement('p');legend.className='nagi-week-explain';legend.textContent='○：予約可能　×：空きなし　—：対象外・取得不可。申し込み時にもサーバーで再確認します。';board.append(legend);
+  if(weekPicked&&days.includes(weekPicked.day)&&rows[days.indexOf(weekPicked.day)]?.slots?.includes(weekPicked.time)){
+   const chosen=document.createElement('div');chosen.className='nagi-week-chosen';chosen.setAttribute('role','status');
+   const title=document.createElement('strong');title.textContent=`✓ 選択中：${weekPicked.day.replaceAll('-','/')} ${weekPicked.time}`;
+   const info=document.createElement('span');const valid=weekPicked.verified&&selectedStart===weekPicked.time&&dayField.value===weekPicked.day;
+   info.textContent=valid?'空き状況を再確認できました。':'この日時の空き状況を再確認しています…';
+   chosen.append(title,info);
+   if(valid){const guide=document.createElement('span');guide.className='nagi-next-guide';guide.textContent='下の「予約を申し込む」ボタンで申込できます。';chosen.append(guide)}
+   board.append(chosen);
+  }
+ }
+ async function loadWeekSlots(){
+  const seq=++weekRequestSeq,{person,menu}=bookingPick();
+  if(availabilityView!=='week'){return}
+  if(!person||!menu){renderWeekBoard();return}
+  const days=activeWeek();const valid=days.map(d=>d>=dayField.min&&d<=dayField.max);
+  const keys=days.map(d=>weekCacheKey(person,menu,d));
+  const rows=new Array(7);
+  // Never query outside the reservation horizon; never guess unavailable when fetching fails.
+  let pending=false;
+  for(let i=0;i<7;i++){if(!valid[i]){rows[i]={outOfRange:true,slots:[]};continue}const cached=weekSlotsCache.get(keys[i]);if(cached&&Date.now()-cached.fetchedAt<45000)rows[i]=cached;else pending=true}
+  if(pending)renderWeekBoard(null,true);else{renderWeekBoard(rows);return}
+  await Promise.all(days.map(async(d,i)=>{
+   if(rows[i])return;
+   let r;
+   if(demo){r={slots:['10:00','12:15','14:30'].filter((_,k)=>(k+i)%3!==2)}}
+   else{const {data,error}=await client.rpc('nagi_member_slots_v3',{p_practitioner_id:person.id,p_menu_key:menu.key,p_day:d});r=error?{error:true,slots:[]}:{slots:Array.isArray(data)?data:[]}}
+   // Cache only successful results; allow retry after an error.
+   if(!r.error)weekSlotsCache.set(keys[i],{...r,fetchedAt:Date.now()});rows[i]=r;
+  }));
+  if(seq!==weekRequestSeq||availabilityView!=='week')return;
+  const current=bookingPick();if(!current.person||!current.menu||current.person.id!==person.id||current.menu.key!==menu.key)return;
+  renderWeekBoard(rows)
+ }
+ function syncAvailabilityView(){
+  const values=bookingValues(),complete=!!(values.person&&values.menu&&values.day);
+  const show=bookingStart==='calendar'&&!!values.day || complete;
+  $('bookAvailabilityDock').classList.toggle('hidden',!show);
+  $('bookViewDay').setAttribute('aria-pressed',String(availabilityView==='day'));
+  $('bookViewWeek').setAttribute('aria-pressed',String(availabilityView==='week'));
+  $('bookWeekBoard').classList.toggle('hidden',availabilityView!=='week');
+  $('bookSlotField').classList.toggle('hidden',!complete||availabilityView!=='day');
+  if(availabilityView==='week'&&show){void loadWeekSlots()}
+ }
+ $('bookViewDay').addEventListener('click',()=>{availabilityView='day';weekBaseDay=null;++weekRequestSeq;syncAvailabilityView()});
+ $('bookViewWeek').addEventListener('click',()=>{availabilityView='week';weekBaseDay=dayField.value||dayField.min||todayJst();weekShift=0;syncAvailabilityView()});
+ $('bookWeekBoard').addEventListener('click',e=>{
+  const nav=e.target.closest('[data-week-nav]');if(nav&&!nav.disabled){weekShift+=Number(nav.dataset.weekNav);void loadWeekSlots();return}
+  const slot=e.target.closest('[data-week-time]');if(!slot)return;
+  const date=slot.dataset.weekDay,time=slot.dataset.weekTime;
+  if(date<dayField.min||date>dayField.max)return;
+  // 週間表を閉じずに選択を可視化。実際の枠はここで再取得してから確定する。
+  const picked={day:date,time,verified:false};weekPicked=picked;desiredWeekSlot={day:date,time};dayField.value=date;selectedStart='';bookingToken=null;
+  renderBookingSummary();renderMonthCalendar();renderWeekBoard(weekLastRows);
+  void loadSlots().then(()=>{
+   if(weekPicked!==picked||availabilityView!=='week')return;
+   picked.verified=selectedStart===time&&dayField.value===date;
+   renderWeekBoard(weekLastRows);
+   if(!picked.verified)$('bookHint').textContent='その時間は現在予約できません。別の○を選んでください。';
+  });
+ });
+
+ function renderMonthCalendar(){
+  const node=$('bookCalendar');if(bookingStart!=='calendar'){node.classList.add('hidden');return}
+  node.classList.remove('hidden');
+  const min=dayField.min||todayJst(),max=dayField.max||min;
+  const firstMonth=monthNum(min),lastMonth=monthNum(max);
+  if(calendarMonthIndex===null||calendarMonthIndex<firstMonth||calendarMonthIndex>lastMonth)calendarMonthIndex=firstMonth;
+  const year=Math.floor(calendarMonthIndex/12),month=calendarMonthIndex%12;
+  node.replaceChildren();
+  const head=document.createElement('div');head.className='month-head';
+  const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.dataset.calMonth='-1';prev.disabled=calendarMonthIndex<=firstMonth;prev.setAttribute('aria-label','前の月');
+  const title=document.createElement('strong');title.textContent=`${year}年 ${month+1}月`;
+  const next=document.createElement('button');next.type='button';next.textContent='›';next.dataset.calMonth='1';next.disabled=calendarMonthIndex>=lastMonth;next.setAttribute('aria-label','次の月');
+  head.append(prev,title,next);node.append(head);
+  const grid=document.createElement('div');grid.className='month-grid';
+  for(const w of ['日','月','火','水','木','金','土']){const label=document.createElement('div');label.className='week-day';label.textContent=w;grid.append(label)}
+  const offset=new Date(Date.UTC(year,month,1)).getUTCDay();
+  for(let b=0;b<offset;b++)grid.append(document.createElement('span'));
+  const days=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+  for(let d=1;d<=days;d++){
+   const key=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+   const b=document.createElement('button');b.type='button';b.className='month-day';b.textContent=String(d);b.dataset.calDay=key;b.disabled=key<min||key>max;b.setAttribute('aria-pressed',String(dayField.value===key));
+   b.setAttribute('aria-label',`${month+1}月${d}日を選ぶ`);grid.append(b);
+  }
+  node.append(grid);
+  const note=document.createElement('p');note.className='calendar-note';note.textContent='日付を選んだ後、「1日の空き」「1週間の空き」を切り替えられます。実際の空き時間は施術者と施術内容を選んで確認します。';node.append(note);
+ }
+ $('bookCalendar').addEventListener('click',e=>{
+  const monthButton=e.target.closest('[data-cal-month]');
+  if(monthButton&&!monthButton.disabled){calendarMonthIndex+=Number(monthButton.dataset.calMonth);renderMonthCalendar();return}
+  const dateButton=e.target.closest('[data-cal-day]');
+  if(dateButton&&!dateButton.disabled){dayField.value=dateButton.dataset.calDay;dayField.dispatchEvent(new Event('change',{bubbles:true}));}
+ });
+ const menuKey=m=>JSON.stringify([String(m.name),Number(m.duration)]);
+ function setOptions(sel,items,placeholder,keyFn=x=>x.key||x.id,labelFn=x=>x.name){sel.replaceChildren();sel.add(new Option(placeholder,''));for(const it of items)sel.add(new Option(labelFn(it),keyFn(it)))}
+ function bookingPick(){const person=bookingCatalog.find(p=>p.id===$('bookPractitioner').value);const menu=person?.menus?.find(m=>menuKey(m)===$('bookMenu').value);return {person,menu}}
+ function clearSlot(text){selectedStart='';bookingToken=null;$('bookSlots').replaceChildren();const e=document.createElement('div');e.className='empty';e.textContent=text;$('bookSlots').append(e);renderBookingSummary()}
+ function renderBookingSummary(){const {person,menu}=bookingPick();$('bookSummary').textContent=selectedStart&&person&&menu?`${person.name} ／ ${menu.name} ／ ${dayField.value.replaceAll('-','/')} ${selectedStart}（${menu.duration}分）`:'';$('bookSubmit').disabled=!selectedStart||bookingBusy||!person||!menu||demo}
+ function makeMenus(personId){const persons=personId?bookingCatalog.filter(p=>p.id===personId):bookingCatalog;const all=new Map();for(const p of persons)for(const m of p.menus||[]){if(!all.has(menuKey(m)))all.set(menuKey(m),m)}return [...all.values()]}
+ function bookingValues(){return {person:$('bookPractitioner').value,menu:$('bookMenu').value,day:dayField.value}}
+ function updateBookingFields(){
+  const order=bookingOrders[bookingStart]||[],container=$('bookFields');
+  $('bookStartModes').querySelectorAll('[data-book-start]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bookStart===bookingStart)));
+  $('bookOrderInfo').textContent=bookingStart?`選ぶ順番：${order.map(k=>bookingNames[k]).join(' → ')} → 空き時間 → 予約を申し込む`:'上の4つから好きな探し方を選んでください。';
+  const before=bookingValues();
+  const people=bookingCatalog.filter(p=>!before.menu||(p.menus||[]).some(m=>menuKey(m)===before.menu));
+  setOptions($('bookPractitioner'),people,'施術者を選択',p=>p.id);
+  if(people.some(p=>p.id===before.person))$('bookPractitioner').value=before.person;
+  const menus=makeMenus($('bookPractitioner').value);
+  setOptions($('bookMenu'),menus,'施術内容を選択',m=>menuKey(m),m=>`${m.name}（${m.duration}分）`);
+  if(menus.some(m=>menuKey(m)===before.menu))$('bookMenu').value=before.menu;
+  for(let i=0;i<order.length;i++){
+   const key=order[i],box=$(key==='person'?'bookPersonField':key==='menu'?'bookMenuField':'bookDayField');
+   container.append(box);
+   const ready=order.slice(0,i).every(k=>!!bookingValues()[k]);
+   box.classList.toggle('hidden',!ready);
+   const control=box.querySelector('select,input');control.disabled=!ready;
+   box.querySelector('label').textContent=`${i+1} ${bookingNames[key]}を選ぶ`;
+  }
+  if(!order.length){for(const id of ['bookPersonField','bookMenuField','bookDayField']){$(id).classList.add('hidden');$(id).querySelector('select,input').disabled=true}}
+  $('bookDayField').classList.toggle('book-calendar-mode',bookingStart==='calendar');
+  dayField.required=bookingStart!=='calendar';
+  renderMonthCalendar();
+  syncAvailabilityView();
+ }
+ function clearLater(key){const order=bookingOrders[bookingStart]||[];const idx=order.indexOf(key);if(idx<0)return;if(key==='day'&&$('bookPractitioner').value&&$('bookMenu').value)return;for(const field of order.slice(idx+1)){$(field==='person'?'bookPractitioner':field==='menu'?'bookMenu':'bookDay').value=''}}
+ async function loadBookingCatalog(){withinHorizon();
+  if(demo){bookingCatalog=demoCatalog;updateBookingFields();$('bookHint').textContent='サンプル画面です。実際の予約受付・保存は行いません。';clearSlot('探し方を選んでください。');return}
+  if(!client||!member)return;
+  const alert=$('bookCatalogAlert');alert.classList.add('hidden');alert.textContent='';
+  const {data,error}=await client.rpc('nagi_member_catalog_v2');if(error){bookingCatalog=[];updateBookingFields();clearSlot('予約候補を読み込めません。');alert.textContent='現在、予約候補を取得できません。運営側で会員予約の公開設定と接続状況を確認してください。';alert.classList.remove('hidden');$('bookHint').textContent='予約候補の取得エラー：'+error.message;return}
+  bookingCatalog=(Array.isArray(data)?data:[]).filter(p=>Array.isArray(p.menus)&&p.menus.length);
+  updateBookingFields();
+  if(!bookingCatalog.length){clearSlot('予約可能な施術がまだ公開されていません。');alert.textContent='現在、会員向けに公開されている施術メニューがありません。施術者がメニューをクラウド保存し、オーナーが施術者を公開して、会員予約受付と公開メニューを設定すると候補が表示されます。';alert.classList.remove('hidden');$('bookHint').textContent='現在、予約の準備中です。運営側の公開設定が完了すると候補が表示されます。';}
+  else clearSlot('探し方を選んでください。');
+ }
+ async function loadSlots(){const seq=++slotsSeq;const {person,menu}=bookingPick();clearSlot('空き時間を確認しています…');if(!person||!menu||!dayField.value){clearSlot('施術者・施術内容・日にちを選んでください。');return}
+  if(demo){const rows=['10:00','12:15','14:30'];showSlots(rows);if(desiredWeekSlot&&desiredWeekSlot.day===dayField.value){const pref=desiredWeekSlot.time;desiredWeekSlot=null;const button=[...$('bookSlots').querySelectorAll('.slot-option')].find(b=>b.textContent===pref);if(button)button.click()}return}
+  const {data,error}=await client.rpc('nagi_member_slots_v3',{p_practitioner_id:person.id,p_menu_key:menu.key,p_day:dayField.value});if(seq!==slotsSeq)return;
+  if(error){clearSlot('空き時間を取得できません：'+error.message);return}
+  const verified=Array.isArray(data)?data:[];showSlots(verified);
+  if(desiredWeekSlot&&desiredWeekSlot.day===dayField.value){const preferred=desiredWeekSlot.time;desiredWeekSlot=null;if(verified.includes(preferred)){const button=[...$('bookSlots').querySelectorAll('.slot-option')].find(b=>b.textContent===preferred);if(button)button.click()}else $('bookHint').textContent='選んだ時間の予約状況が変わりました。現在の空き枠から選び直してください。'}
+ }
+ function showSlots(rows){const box=$('bookSlots');box.replaceChildren();if(!rows.length){clearSlot('この日の予約可能な時間はありません。別の日付を選んでください。');return}for(const time of rows){const b=document.createElement('button');b.type='button';b.className='slot-option';b.textContent=time;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{selectedStart=time;bookingToken=null;box.querySelectorAll('.slot-option').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',String(el===b))});renderBookingSummary()});box.append(b)}renderBookingSummary()}
+ $('bookStartModes').addEventListener('click',e=>{const b=e.target.closest('[data-book-start]');if(!b)return;bookingStart=b.dataset.bookStart;availabilityView='day';weekBaseDay=null;weekPicked=null;weekLastRows=null;weekShift=0;++weekRequestSeq;$('bookPractitioner').value='';$('bookMenu').value='';dayField.value='';calendarMonthIndex=null;++slotsSeq;updateBookingFields();clearSlot('順番に選択してください。')});
+ for(const [id,key] of [['bookPractitioner','person'],['bookMenu','menu'],['bookDay','day']]){
+  $(id).addEventListener('change',()=>{clearLater(key);updateBookingFields();void loadSlots()});
+ }
+ async function loadCancelledBookings(){
+  const box=$('cancelledBookingsList');if(!box||!client||!member||demo){if(box)renderEntries('cancelledBookingsList',[],'キャンセル履歴はありません。');return}
+  const revision=authRevision,identity=member;
+  const {data,error}=await client.rpc('nagi_member_cancelled_bookings_v1');
+  if(revision!==authRevision||member!==identity)return; // 別会員でログインし直した後の表示を防止
+  if(error){box.classList.add('empty');box.textContent='キャンセル履歴はまだ表示できません。運営側の設定をご確認ください。';return}
+  renderEntries('cancelledBookingsList',Array.isArray(data)?data:[],'キャンセルした予約はありません。');
+ }
+ async function refreshAfterCancellation(){
+  const {data,error}=await client.rpc('nagi_member_home_v1');if(error)throw error;
+  if(!data?.registered)throw Error('会員情報を確認できませんでした');
+  member=data;
+  renderEntries('nextBooking',data.upcoming?.slice(0,1),'次の予約はありません。');
+  renderEntries('appointmentsList',data.upcoming||[],'予約がまだありません。');
+  const upcoming=data.upcoming||[];
+  $('memberActionTitle').textContent=upcoming.length?'次の予約があります':'次の予約を入れましょう';
+  $('memberActionText').textContent=upcoming.length?'日時・内容を確認できます。':'施術者・メニュー・日時を選ぶだけで申し込めます。';
+  $('memberActionButton').textContent=upcoming.length?'予定を確認':'予約する';
+  weekSlotsCache.clear();++weekRequestSeq;
+  if(availabilityView==='week'){await loadWeekSlots()}else if(bookingPick().person&&bookingPick().menu&&dayField.value){await loadSlots()}
+  await loadCancelledBookings();
+ }
+ let cancellingBookingId=null;
+ $('appointmentsList').addEventListener('click',async e=>{
+  const button=e.target.closest('[data-booking-cancel]');if(!button||demo||!client||!member||cancellingBookingId)return;
+  const id=button.dataset.bookingCancel;
+  const item=(member.upcoming||[]).find(row=>row.id===id);
+  if(!item||!['pending','confirmed'].includes(item.status)||new Date(item.starts_at).getTime()<=Date.now()){
+   msg('この予約は会員サイトからキャンセルできません。予約一覧を更新してご確認ください。',true);return;
+  }
+  const text=`「${item.service||'施術'}」\n${dateText(item.starts_at)}\n\nこの予約をキャンセルしますか？\n取消し後は元に戻せません。再予約が必要です。\n料金や返金は自動確定しません。`;
+  if(!window.confirm(text))return;
+  cancellingBookingId=id;button.disabled=true;button.textContent='キャンセルしています…';
+  try{
+   const {data,error}=await client.rpc('nagi_member_cancel_booking_v1',{p_booking_id:id});
+   if(error)throw error;
+   if(!data?.cancelled)throw Error('キャンセル結果を確認できませんでした');
+   msg('予約をキャンセルしました。キャンセル済みの予約から確認できます。');
+   try{await refreshAfterCancellation()}catch(refreshError){msg('予約はキャンセルされました。一覧の再読み込みに失敗したため、ページを更新して確認してください。',true)}
+  }catch(error){
+   const missing=error?.code==='PGRST202'||/nagi_member_cancel_booking_v1/.test(error?.message||'');
+   msg(missing?'キャンセル機能のSupabase設定が未完了です。運営へご確認ください。':'キャンセルに失敗しました：'+(error?.message||'再度お試しください'),true);
+  }finally{cancellingBookingId=null;button.disabled=false;button.textContent='予約をキャンセル'}
+ });
+ $('bookForm').addEventListener('submit',async e=>{e.preventDefault();if(demo){msg('デモ画面では予約できません。');return}if(!client||!member||bookingBusy)return;const {person,menu}=bookingPick();if(!person||!menu||!selectedStart)return;
+ const startTime=new Date(`${dayField.value}T${selectedStart}:00+09:00`);if(Number.isNaN(startTime.getTime()))return;
+ if(!window.confirm(`${person.name}の「${menu.name}」を${dayField.value} ${selectedStart}から申し込みますか？`))return;
+ bookingToken=bookingToken||crypto.randomUUID();bookingBusy=true;renderBookingSummary();$('bookHint').textContent='予約を登録しています。';
+ try{const {data,error}=await client.rpc('nagi_member_create_booking_v2',{p_practitioner_id:person.id,p_menu_key:menu.key,p_starts_at:startTime.toISOString(),p_request_id:bookingToken});if(error)throw error;
+ bookingToken=null;selectedStart='';weekSlotsCache.clear();++weekRequestSeq;$('bookSummary').textContent='';msg(data.status==='confirmed'?'予約が確定しました。':'予約申込を受け付けました。担当者の確認をお待ちください。');
+ const home=await client.rpc('nagi_member_home_v1');if(home.error)throw home.error;
+ member=home.data;renderEntries('nextBooking',member.upcoming?.slice(0,1),'次の予約はありません。');renderEntries('appointmentsList',member.upcoming||[],'予約がまだありません。');const upcomingAfter=member.upcoming||[];$('memberActionTitle').textContent=upcomingAfter.length?'次の予約があります':'次の予約を入れましょう';$('memberActionText').textContent=upcomingAfter.length?'日時・内容を確認できます。':'施術者・メニュー・日時を選ぶだけで申し込めます。';$('memberActionButton').textContent=upcomingAfter.length?'予定を確認':'予約する';await loadSlots();
+ }catch(err){$('bookHint').textContent='予約に失敗しました：'+err.message+'。予約一覧を確認し、重複申込は避けてください。';msg('予約結果を確認できません。予約一覧と空き時間を確認してください。',true);}
+ finally{bookingBusy=false;renderBookingSummary()}
+ });
+
+ window.addEventListener('load',run);
+})();
+</script></body></html>
