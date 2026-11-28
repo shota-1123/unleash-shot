@@ -48,3 +48,5 @@
 /* The booking entry must remain visible independently of editorial scroll effects. */
 #nagi-events-application>h2,#nagi-events-application>p{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
 #nagiPublishedEvents .nagi-event-card-content h3,#nagiPublishedEvents .nagi-event-card-content p{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
+
+.nagi-detail-apply{display:block;text-align:center;text-decoration:none;}
