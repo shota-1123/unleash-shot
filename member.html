@@ -107,7 +107,7 @@
 <section id="login" class="panel hidden" aria-labelledby="entryHeading">
 <div class="eyebrow">NAGI MEMBERS</div>
 <h2 id="entryHeading">会員ログイン</h2>
-<div class="nagi-entry-choice" role="group" aria-label="会員登録またはログイン">
+<div id="inviteNotice" hidden style="margin:14px 0;padding:14px;border:1px solid #c7d5c7;border-radius:12px;background:#eef4ec;color:#244d3c"><strong>ご紹介による新規会員登録</strong><p style="margin:6px 0">紹介ID：<strong id="inviteNoticeCode"></strong></p><small>メールで本人確認した後、紹介者への紐付けに同意して登録を完了してください。既存会員の方はログインできます。</small></div><div class="nagi-entry-choice" role="group" aria-label="会員登録またはログイン">
  <button type="button" id="entryLogin" data-entry-mode="login" aria-pressed="true">ログイン</button>
  <button type="button" id="entryRegister" data-entry-mode="register" aria-pressed="false">新規会員登録</button>
 </div>
@@ -133,12 +133,20 @@
  const $=id=>document.getElementById(id),msg=(s,bad=false)=>{const e=$('status');e.textContent=s;e.classList.toggle('bad',bad)};
  let client=null,demo=false,member=null;
  let authRevision=0;
- const incoming=new URLSearchParams(location.search);const next=new URLSearchParams({from:'member'});
+ const incoming=new URLSearchParams(location.search);
+ // Invite links carry a redundant, non-auth fragment in case a redirect drops the query.
+ const inviteFragment=/^#nagi-ref=(NG-[A-F0-9]{20})$/i.exec(location.hash);
+ if(inviteFragment&&!incoming.has('ref')){incoming.set('ref',inviteFragment[1].toUpperCase());incoming.set('entry','register');}
+ const inviteCode=String(incoming.get('ref')||'').trim().toUpperCase();
+ const inviteEntry=/^NG-[A-F0-9]{20}$/.test(inviteCode);
+ if(inviteEntry){incoming.set('ref',inviteCode);incoming.set('entry','register');}
+ if(inviteFragment){try{const normalized=new URL(location.href);normalized.hash='';if(inviteEntry){normalized.searchParams.set('ref',inviteCode);normalized.searchParams.set('entry','register');}history.replaceState(history.state,'',normalized.href);}catch{}}
+ const next=new URLSearchParams({from:'member'});
  const wantedTab=incoming.get('tab');if(['events','services','history'].includes(wantedTab))next.set('tab',wantedTab);
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  for(const k of ['event','practitioner']){const v=incoming.get(k);if(v&&uuid.test(v))next.set(k,v)}
  const resumeMenuKey=incoming.get('menu');if(resumeMenuKey&&resumeMenuKey.length<=200&&next.has('practitioner'))next.set('menu',resumeMenuKey);
- const returnQuery=new URLSearchParams(next);returnQuery.delete('from');if(/^NG-[A-F0-9]{20}$/i.test(incoming.get('ref')||''))returnQuery.set('ref',incoming.get('ref').toUpperCase());
+ const returnQuery=new URLSearchParams(next);returnQuery.delete('from');if(incoming.get('entry')==='register')returnQuery.set('entry','register');if(inviteEntry)returnQuery.set('ref',inviteCode);
  const authReturnUrl=()=>location.origin+location.pathname+(returnQuery.size?'?'+returnQuery.toString():'');
  function resumeSelection(){if(next.has('tab'))location.replace('./explore.html?'+next.toString())}
 
@@ -254,6 +262,7 @@
  function setMemberEntryMode(mode){
   memberEntryMode=mode==='register'?'register':'login';
   const registering=memberEntryMode==='register';
+  $('inviteNotice').hidden=!(registering&&inviteEntry);$('inviteNoticeCode').textContent=inviteEntry?inviteCode:'';
   $('entryLogin').setAttribute('aria-pressed',String(!registering));
   $('entryRegister').setAttribute('aria-pressed',String(registering));
   $('entryHeading').textContent=registering?'無料会員登録':'会員ログイン';
@@ -1909,7 +1918,7 @@ module.exports = QRCode;
        refRpc('nagi_referral_my_code_v1'),refRpc('nagi_referral_my_state_v1'),refRpc('nagi_referral_my_counts_v1'),refRpc('nagi_referral_my_tree_v1',{p_depth:5,p_limit:200}),refRpc('nagi_referral_current_terms_v1'),refRpc('nagi_referral_my_contracts_v1')]);
      if(!current())return;
      if(!validRef(code)||!state||!Array.isArray(counts)||!Array.isArray(tree)||!Array.isArray(terms)||!Array.isArray(contracts))throw Error('invalid response');
-     $('refOwn').value=code;const url=new URL('./member.html',location.href);url.searchParams.set('entry','register');url.searchParams.set('ref',code);$('refUrl').value=url.href;$('refCopy').disabled=false;try{drawReferralQR(url.href)}catch{$('refQRStatus').textContent='QRコードを表示できません。紹介URLをご利用ください。';}
+     $('refOwn').value=code;const url=new URL(location.pathname,location.origin);url.searchParams.set('entry','register');url.searchParams.set('ref',code);url.hash='nagi-ref='+code;$('refUrl').value=url.href;$('refCopy').disabled=false;try{drawReferralQR(url.href)}catch{$('refQRStatus').textContent='QRコードを表示できません。紹介URLをご利用ください。';}
      const partnerActive=contracts.some(row=>row.status==='active');
      $('refCounts').textContent=`直接紹介：${counts[0]?.direct_count??0} 人`+(partnerActive&&counts[0]?.group_count!=null?` ／ グループ：${counts[0].group_count} 人`:'');
      referralClaimOpen=false;
