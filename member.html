@@ -147,7 +147,7 @@
  for(const k of ['event','practitioner']){const v=incoming.get(k);if(v&&uuid.test(v))next.set(k,v)}
  const resumeMenuKey=incoming.get('menu');if(resumeMenuKey&&resumeMenuKey.length<=200&&next.has('practitioner'))next.set('menu',resumeMenuKey);
  const returnQuery=new URLSearchParams(next);returnQuery.delete('from');if(incoming.get('entry')==='register')returnQuery.set('entry','register');if(inviteEntry)returnQuery.set('ref',inviteCode);
- const authReturnUrl=()=>location.origin+location.pathname+(returnQuery.size?'?'+returnQuery.toString():'');
+ const authReturnUrl=()=>location.origin+'/member.html'+(returnQuery.size?'?'+returnQuery.toString():'');
  function resumeSelection(){if(next.has('tab'))location.replace('./explore.html?'+next.toString())}
 
  let passwordRecoveryActive=/(?:^|[&#?])type=recovery(?:[&]|$)/.test(location.hash+location.search);
@@ -1920,7 +1920,7 @@ module.exports = QRCode;
  async function loadReferral(){clearReferral();const seq=referralSeq,revision=authRevision;const alive=()=>seq===referralSeq&&revision===authRevision&&!!member;referralBusy=true;
  if(demo||!client||!member){$('refStatus').textContent='紹介機能は正式会員登録後に利用できます。';referralBusy=false;return;}
  try{const [code,counts]=await Promise.all([refRpc('nagi_referral_my_code_v1'),refRpc('nagi_referral_my_counts_v1')]);if(!alive())return;if(!validRef(code)||!Array.isArray(counts)||counts[0]?.direct_count==null)throw Error('invalid response');
- const url=new URL(location.pathname,location.origin);url.searchParams.set('entry','register');url.searchParams.set('ref',code);url.hash='nagi-ref='+code;$('refOwn').value=code;$('refUrl').value=url.href;$('refCopy').disabled=false;$('refCounts').textContent=`直接紹介：${counts[0].direct_count} 人`;$('refStatus').textContent='';try{drawReferralQR(url.href)}catch{$('refQRStatus').textContent='QRコードを生成できませんでした。紹介URLをご利用ください。';}
+ const url=new URL('/member.html',location.origin);url.searchParams.set('entry','register');url.searchParams.set('ref',code);url.hash='nagi-ref='+code;$('refOwn').value=code;$('refUrl').value=url.href;$('refCopy').disabled=false;$('refCounts').textContent=`直接紹介：${counts[0].direct_count} 人`;$('refStatus').textContent='';try{drawReferralQR(url.href)}catch{$('refQRStatus').textContent='QRコードを生成できませんでした。紹介URLをご利用ください。';}
  }catch{if(alive())$('refStatus').textContent='紹介情報を取得できませんでした。再読み込みしてください。';}finally{if(alive())referralBusy=false;}}
  $('refReload').addEventListener('click',()=>{if(!referralBusy)void loadReferral();});
  $('refCopy').addEventListener('click',async()=>{if(!member||!validRef($('refOwn').value))return;const seq=referralSeq;try{await navigator.clipboard.writeText($('refUrl').value);if(seq===referralSeq)$('refStatus').textContent='紹介URLをコピーしました。';}catch{if(seq===referralSeq){$('refUrl').select();$('refStatus').textContent='URLを選択しました。コピーしてください。';}}});
